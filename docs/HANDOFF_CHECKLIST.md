@@ -1,5 +1,7 @@
 # Remote handoff checklist
 
+Before running or modifying the workflow, read `docs/ARCHITECTURE.md` for component ownership, data flow, and extension boundaries.
+
 ## What to share
 
 - Repository commit or archive.
@@ -21,6 +23,7 @@
    - The eligibility funnel matches the agreed source policy.
 6. Spot-check at least one accepted facility, one invalid fragment, one duplicate UUID, and one suspicious coordinate.
 7. Run `scripts/validate_clean_output.py` using the command in the cleaning workflow.
+8. Run `make demo-sample` and confirm the report contains 5 ICU, 5 NICU, 5 Emergency, and 15 unique facility IDs.
 
 ## Change notation for remote work
 
@@ -41,6 +44,7 @@ Next owner/action:
 
 - Cleaning owner: schema, quarantine rules, list parsing, numeric normalization, coordinate flags, reproducibility report.
 - Analysis owner: ICU/NICU/Emergency term sets, evidence extraction, missing evidence, contradictions, trust scoring.
+- Demo-sample owner: category vocabulary, sample balance, exact evidence quotes, and selection-rule versioning.
 - App owner: filters, ranking display, evidence detail, and persisted reviewer decisions.
 
 Do not place scoring logic in the cleaning script. This boundary lets teammates work independently without changing the clean-data contract.

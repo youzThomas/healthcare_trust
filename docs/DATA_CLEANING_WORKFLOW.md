@@ -98,3 +98,11 @@ The implementation uses only the Python standard library so it can run locally w
 - The report hash identifies the exact raw file used.
 - A teammate can reproduce the output with the command in `README.md`.
 - Any rule change increments `rules_version` and includes a short rationale.
+
+## Balanced demo sample
+
+After validating the clean layer, run `make demo-sample`. This creates a separate 15-row demonstration file containing 5 distinct ICU, 5 distinct NICU, and 5 distinct Emergency facilities. Records are ranked using the versioned vocabulary in `config/demo_sample_rules.json`; the sampler requires an explicit category term and saves every matched source quote in `evidence_quotes_json`.
+
+The 15 records are a presentation and testing fixture, not a statistically representative sample. Category allocation is exclusive, so the same facility cannot occupy more than one of the 15 slots.
+
+If manual review finds an entity-attribution problem, add the facility UUID and a concise reason to `excluded_facility_ids` in the sample rules, increment the sample `rules_version`, and regenerate. This exclusion affects only the demo fixture; it does not delete or alter the cleaned facility record.

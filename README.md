@@ -12,6 +12,7 @@ The workflow deliberately stops before capability scoring. Its job is to make th
 
 ```bash
 make clean-data
+make demo-sample
 make test
 ```
 
@@ -27,10 +28,14 @@ Generated files appear in `data/processed/`:
 - `rejected_rows.csv`: invalid, out-of-scope, and duplicate rows with explicit reasons.
 - `duplicate_rows.csv`: duplicate UUID audit showing the retained and quarantined records.
 - `cleaning_report.json`: row counts, rule version, quality counts, and file hashes.
+- `demo_sample_15.csv`: 5 real ICU, 5 NICU, and 5 Emergency records with exact evidence.
+- `demo_sample_report.json`: sample counts, rules/input/output hashes, and provenance note.
 
-Read [the cleaning workflow](docs/DATA_CLEANING_WORKFLOW.md) before changing a rule. Remote handoff steps are in [the handoff checklist](docs/HANDOFF_CHECKLIST.md).
+Start with [the repository architecture](docs/ARCHITECTURE.md), read [the cleaning workflow](docs/DATA_CLEANING_WORKFLOW.md) before changing a rule, and use [the handoff checklist](docs/HANDOFF_CHECKLIST.md) for remote collaboration.
 
 The checked-in default requires `source = kie`, as recommended for the stable MVP. To retain other sources later, set `required_source` to `null` in a reviewed config change and increment `rules_version`.
+
+The demo sampler is controlled by `config/demo_sample_rules.json`. It never asks an AI to invent rows: it deterministically selects distinct facilities from the clean layer and records the exact field and quote that matched each category.
 
 ## Important interpretation rule
 

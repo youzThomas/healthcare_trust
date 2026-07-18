@@ -1,0 +1,80 @@
+{
+  "rules_version": "2026-07-18.2",
+  "sample_size_per_category": 5,
+  "category_order": [
+    "NICU",
+    "ICU",
+    "Emergency"
+  ],
+  "evidence_fields": [
+    "capabilities_json",
+    "equipment_json",
+    "procedures_json",
+    "specialties_json",
+    "description"
+  ],
+  "field_weights": {
+    "capabilities_json": 5,
+    "equipment_json": 5,
+    "procedures_json": 4,
+    "specialties_json": 4,
+    "description": 2
+  },
+  "excluded_facility_ids": {
+    "50fd80f8-1496-4e6d-be97-1166597daf74": "Manual review found that the strongest ICU quote names Dayanand Medical College and Hospital rather than clearly attributing the evidence to Hero DMC Heart Institute."
+  },
+  "categories": {
+    "ICU": {
+      "explicit_terms": [
+        "icu",
+        "intensive care",
+        "critical care",
+        "criticalcaremedicine"
+      ],
+      "support_terms": [
+        "ventilator",
+        "mechanical ventilation",
+        "central oxygen",
+        "oxygen line",
+        "multi-para monitor",
+        "patient monitor",
+        "intensivist"
+      ]
+    },
+    "NICU": {
+      "explicit_terms": [
+        "nicu",
+        "neonatal icu",
+        "neonatal intensive care",
+        "neonatology",
+        "neonatologyperinatalmedicine"
+      ],
+      "support_terms": [
+        "radiant warmer",
+        "neonatal monitor",
+        "neonatal pulse oximeter",
+        "neonatal syringe pump",
+        "phototherapy",
+        "newborn intensive care"
+      ]
+    },
+    "Emergency": {
+      "explicit_terms": [
+        "emergency",
+        "emergency department",
+        "emergencymedicine",
+        "24/7 emergency",
+        "24 hour emergency",
+        "trauma"
+      ],
+      "support_terms": [
+        "ambulance",
+        "polytrauma",
+        "casualty",
+        "life saving surgery",
+        "blood bank",
+        "operation theater"
+      ]
+    }
+  }
+}
