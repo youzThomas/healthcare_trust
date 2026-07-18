@@ -31,7 +31,7 @@ Generated files appear in `data/processed/`:
 - `demo_sample_15.csv`: 5 real ICU, 5 NICU, and 5 Emergency records with exact evidence.
 - `demo_sample_report.json`: sample counts, rules/input/output hashes, and provenance note.
 
-Start with [the repository architecture](docs/ARCHITECTURE.md), read [the cleaning workflow](docs/DATA_CLEANING_WORKFLOW.md) before changing a rule, and use [the handoff checklist](docs/HANDOFF_CHECKLIST.md) for remote collaboration.
+Start with [the plain-language cleaning summary](docs/PLAIN_LANGUAGE_CLEANING_SUMMARY.md) for a non-technical overview and [the repository architecture](docs/ARCHITECTURE.md) for component boundaries. Read [the cleaning workflow](docs/DATA_CLEANING_WORKFLOW.md) before changing a rule, and use [the handoff checklist](docs/HANDOFF_CHECKLIST.md) for remote collaboration.
 
 The checked-in default requires `source = kie`, as recommended for the stable MVP. To retain other sources later, set `required_source` to `null` in a reviewed config change and increment `rules_version`.
 
