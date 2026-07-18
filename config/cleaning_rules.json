@@ -1,0 +1,33 @@
+{
+  "rules_version": "2026-07-18.1",
+  "uuid_pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+  "required_organization_type": "facility",
+  "required_source": "kie",
+  "null_tokens": ["", "null", "none", "nan", "n/a", "na"],
+  "list_columns": [
+    "specialties",
+    "procedure",
+    "equipment",
+    "capability",
+    "source_urls"
+  ],
+  "india_coordinate_bounds": {
+    "latitude_min": 6.0,
+    "latitude_max": 38.0,
+    "longitude_min": 68.0,
+    "longitude_max": 98.0
+  },
+  "coordinate_match_tolerance_degrees": 0.01,
+  "searchable_fields": [
+    "name",
+    "description",
+    "specialties",
+    "procedure",
+    "equipment",
+    "capability",
+    "address_city",
+    "address_stateOrRegion",
+    "facilityTypeId",
+    "operatorTypeId"
+  ]
+}

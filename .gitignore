@@ -1,0 +1,24 @@
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# The event dataset is large and may have access restrictions. Keep it local.
+New_Query_*.csv
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+
+# Generated artifacts are reproducible and should not be committed.
+data/processed/*
+!data/processed/.gitkeep
+data/reports/*
+!data/reports/.gitkeep
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
